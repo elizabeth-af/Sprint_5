@@ -3,7 +3,7 @@ from locators import CreateAd
 from locators import Registration
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
-from data import Data
+from data import Data, Urls
 
 
 class TestCreatingAd:
@@ -26,7 +26,7 @@ class TestCreatingAd:
         driver.find_element(*CreateAd.RADIOBUTTON_BU).click()
         driver.find_element(*CreateAd.CREATE_AD_BUTTON).click()
         WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located(Registration.AVATAR))
-        driver.get("https://qa-desk.education-services.ru/profile")
+        driver.get(Urls.profile_page)
         WebDriverWait(driver, 10).until(expected_conditions.visibility_of_element_located(CreateAd.CARD_AD_NAME))
         assert driver.find_element(*CreateAd.CARD_AD_NAME).is_displayed()
 

@@ -7,3 +7,7 @@ class Data:
     name_ad_input = 'Название тестового товара'
     desription_ad_input = 'Описание тестового заказа'
     price = 100
+
+class Urls:
+    main_page = "https://qa-desk.education-services.ru"
+    profile_page = "https://qa-desk.education-services.ru/profile"

@@ -3,14 +3,14 @@ import random
 import string
 from selenium import webdriver
 from locators import Registration
-from data import Data
+from data import Data, Urls
 
 @pytest.fixture(scope="function")
 def driver():
     chrome_options = webdriver.ChromeOptions()
     chrome_options.add_argument('--window_size=1920,1080')
     driver = webdriver.Chrome(options=chrome_options)
-    driver.get("https://qa-desk.education-services.ru")
+    driver.get(Urls.main_page)
     yield driver
     driver.quit()
 
