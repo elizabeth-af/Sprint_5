@@ -2,6 +2,8 @@ from locators import Registration
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from data import Data
+from helpers import Help
+
 
 
 class TestUserRegistration:
@@ -14,8 +16,8 @@ class TestUserRegistration:
         assert driver.find_element(*Registration.AVATAR).is_displayed()
         assert 'User' in driver.find_element(*Registration.USER_NAME).text
 
-    def test_registration_with_invalid_email_format(self, driver, generate_random_email):
-        email = (generate_random_email).replace('@', '')
+    def test_registration_with_invalid_email_format(self, driver):
+        email = (Help.generate_random_email()).replace('@', '')
         driver.find_element(*Registration.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*Registration.NO_ACCOUNT_BUTTON).click()
         driver.find_element(*Registration.EMAIL_INPUT).send_keys(email)
