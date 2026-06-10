@@ -1,8 +1,8 @@
 from locators import Registration
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+from data import Data
 
-password_for_account = 1234
 
 class TestUserRegistration:
     def test_registration(self, driver, registration_user):
@@ -26,10 +26,10 @@ class TestUserRegistration:
         password_field_border = driver.find_element(*Registration.PASSWORD_FIELD).value_of_css_property('border-color')
         password_repeat_field_border = driver.find_element(*Registration.PASSWORD_REPEAT_FIELD).value_of_css_property(
             'border-color')
-        assert 'Ошибка' == driver.find_element(*Registration.ERROR_MESSAGE).text
-        assert email_field_border == 'rgb(255, 105, 114)'
-        assert password_field_border == 'rgb(255, 105, 114)'
-        assert password_repeat_field_border == 'rgb(255, 105, 114)'
+        assert Data.error == driver.find_element(*Registration.ERROR_MESSAGE).text
+        assert email_field_border == Data.border_color
+        assert password_field_border == Data.border_color
+        assert password_repeat_field_border == Data.border_color
 
     def test_registration_existing_user(self, driver, registration_user):
         email = registration_user
@@ -40,18 +40,18 @@ class TestUserRegistration:
         driver.find_element(*Registration.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*Registration.NO_ACCOUNT_BUTTON).click()
         driver.find_element(*Registration.EMAIL_INPUT).send_keys(email)
-        driver.find_element(*Registration.PASSWORD_INPUT).send_keys(password_for_account)
-        driver.find_element(*Registration.PASSWORD_REPEAT_INPUT).send_keys(password_for_account)
+        driver.find_element(*Registration.PASSWORD_INPUT).send_keys(Data.password_for_account)
+        driver.find_element(*Registration.PASSWORD_REPEAT_INPUT).send_keys(Data.password_for_account)
         driver.find_element(*Registration.CREATE_ACCOUNT_BUTTON).click()
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located(Registration.EMAIL_FIELD))
         email_field_border = driver.find_element(*Registration.EMAIL_FIELD).value_of_css_property('border-color')
         password_field_border = driver.find_element(*Registration.PASSWORD_FIELD).value_of_css_property('border-color')
         password_repeat_field_border = driver.find_element(*Registration.PASSWORD_REPEAT_FIELD).value_of_css_property(
             'border-color')
-        assert 'Ошибка' == driver.find_element(*Registration.ERROR_MESSAGE).text
-        assert email_field_border == 'rgb(255, 105, 114)'
-        assert password_field_border == 'rgb(255, 105, 114)'
-        assert password_repeat_field_border == 'rgb(255, 105, 114)'
+        assert Data.error == driver.find_element(*Registration.ERROR_MESSAGE).text
+        assert email_field_border == Data.border_color
+        assert password_field_border == Data.border_color
+        assert password_repeat_field_border == Data.border_color
 
 
 

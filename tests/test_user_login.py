@@ -1,6 +1,7 @@
 from locators import Registration, Login
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+from data import Data
 
 class TestUserLogin:
     def test_login_user(self, driver, registration_user):
@@ -11,7 +12,7 @@ class TestUserLogin:
             expected_conditions.visibility_of_element_located(Registration.LOGIN_AND_REGISTRATION_BUTTON))
         driver.find_element(*Registration.LOGIN_AND_REGISTRATION_BUTTON).click()
         driver.find_element(*Registration.EMAIL_INPUT).send_keys(email)
-        driver.find_element(*Registration.PASSWORD_INPUT).send_keys('1234')
+        driver.find_element(*Registration.PASSWORD_INPUT).send_keys(Data.password_for_account)
         driver.find_element(*Login.LOGIN_BUTTON).click()
         try:
             assert driver.current_url == Registration.MAIN_PAGE_URL
