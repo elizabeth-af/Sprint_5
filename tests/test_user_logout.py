@@ -8,14 +8,9 @@ class TestUserLogout:
         email = registration_user
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located(Registration.LOGOUT_BUTTON))
         driver.find_element(*Registration.LOGOUT_BUTTON).click()
-        WebDriverWait(driver, 3).until(
-            expected_conditions.visibility_of_element_located(Registration.LOGIN_AND_REGISTRATION_BUTTON))
+        WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located(Registration.LOGIN_AND_REGISTRATION_BUTTON))
         assert driver.find_element(*Registration.LOGIN_AND_REGISTRATION_BUTTON).is_displayed()
-        try:
-            assert driver.find_element(*Registration.AVATAR).is_displayed()
-        except NoSuchElementException:
-            pass
-        try:
-            assert driver.find_element(*Registration.USER_NAME).is_displayed()
-        except NoSuchElementException:
-            pass
+
+        assert not driver.find_element(*Registration.AVATAR).is_displayed()
+
+        assert not driver.find_element(*Registration.USER_NAME).is_displayed()

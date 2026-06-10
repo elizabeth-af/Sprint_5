@@ -7,10 +7,9 @@ from data import Data
 class TestUserRegistration:
     def test_registration(self, driver, registration_user):
         email = registration_user
-        try:
-            assert driver.current_url == Registration.MAIN_PAGE_URL
-        except AssertionError as e:
-            print('\nНет перехода на главную страницу\n', e)
+
+        assert driver.current_url == Registration.MAIN_PAGE_URL
+
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located(Registration.AVATAR))
         assert driver.find_element(*Registration.AVATAR).is_displayed()
         assert 'User' in driver.find_element(*Registration.USER_NAME).text
