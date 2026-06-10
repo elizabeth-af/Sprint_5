@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 
-class Registration():
+class Registration:
     LOGIN_AND_REGISTRATION_BUTTON = (By.XPATH, ".//div[@class='header_flexRow__Xdqv1']/button[@class='buttonSecondary inButtonText undefined inButtonText']")
     NO_ACCOUNT_BUTTON = (By.XPATH, ".//div[@class='popUp_buttonRow__+W8JD']/button[@class='buttonSecondary inButtonText undefined inButtonText']")
     EMAIL_INPUT = (By.NAME, "email")
@@ -16,7 +16,7 @@ class Registration():
     PASSWORD_REPEAT_FIELD = (By.XPATH, ".//input[@placeholder='Повторите пароль']/..")
     LOGOUT_BUTTON = (By.XPATH, ".//div[@class='header_flexRow__Xdqv1']//button[@class='spanGlobal btnSmall']")
 
-class Login():
+class Login:
     LOGIN_BUTTON = (By.XPATH, ".//div[@class='popUp_buttonRow__+W8JD']/button[@class='buttonPrimary inButtonText undefined inButtonText']")
 
 class CreateAd:
